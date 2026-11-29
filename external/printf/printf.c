@@ -85,7 +85,7 @@ static unsigned int output_number(void (*out)(char, void *), void *arg, uint32_t
 		value /= base;
 	} while (value != 0U);
 
-	digit_count = (precision >= 0 && (unsigned int)precision > length) ? (unsigned int)precision : length;
+	digit_count = (!left_align && precision >= 0 && (unsigned int)precision > length) ? (unsigned int)precision : length;
 	sign_length = (negative || space_positive) ? 1U : 0U;
 	total_length = digit_count + sign_length;
 
