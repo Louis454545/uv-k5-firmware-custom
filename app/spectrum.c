@@ -245,7 +245,7 @@ static const BK4819_REGISTER_t registers_to_save[] ={
   BK4819_REG_7E,
 };
 
-static uint16_t registers_stack [sizeof(registers_to_save)];
+static uint16_t registers_stack[ARRAY_SIZE(registers_to_save)];
 
 static void BackupRegisters() {
   for (uint32_t i = 0; i < ARRAY_SIZE(registers_to_save); i++){
