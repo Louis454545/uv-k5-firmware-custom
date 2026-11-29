@@ -117,15 +117,15 @@ typedef enum ScanStep {
 } ScanStep;
 
 typedef struct SpectrumSettings {
-  uint32_t frequencyChangeStep;  
-  StepsCount stepsCount;
-  ScanStep scanStepIndex;
+  uint32_t frequencyChangeStep;
+  int16_t dbMin;
+  int16_t dbMax;
   uint16_t scanDelay;
   uint16_t rssiTriggerLevel;
+  StepsCount stepsCount;
+  ScanStep scanStepIndex;
   BK4819_FilterBandwidth_t bw;
   BK4819_FilterBandwidth_t listenBw;
-  int dbMin;
-  int dbMax;  
   ModulationMode_t modulationType;
   bool backlightState;
 } SpectrumSettings;
